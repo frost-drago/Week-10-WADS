@@ -7,6 +7,7 @@ import prisma from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 
 export const authOptions: NextAuthOptions = {
+  secret: process.env.NEXTAUTH_SECRET,
   // 1. Tell NextAuth to use Prisma to save users and accounts
   adapter: PrismaAdapter(prisma),
   
